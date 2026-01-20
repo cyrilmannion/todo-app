@@ -1,43 +1,19 @@
-import React, { useState } from 'react';
-function App() {
-  const [ todos , setTodos] = useState ([]);
-  const [input, setInput] = useState ('');
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
 
-  const handleAddTodo = (e) =>  {
-    e.preventDefault();
-    if (!input) return;
-    setTodos ([...todos, input]) ;
-    setInput('');
-  };
+const App = () => {
+  const isLoggedIn = !!localStorage.getItem('user');
 
-  const handleDeleteTodo = (index) => {
-    const newTodos = todos.filter ((_, i) => i !== index);
-    setTodos(newTodos);
-  };
-  
   return (
-    <div>
-    <h2> Todo App </h2>
-    <form onSubmit={handleAddTodo}>
-    <input
-    type="text"
-    value={input}
-    onChange={ (e) => setInput (e.target.value)}
-    />
-    <button type="submit"> Add Todo </button>
-    </form>
-
-    <ul>
-    {todos.map ((todo , index) => (
-      <li key={index}>
-      {todo}
-      <button onClick={() => handleDeleteTodo (index) } > Delete </
-      button>
-      </li>
-    ))}
-    </ul>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={isLoggedIn ? <Navigate to="/dashboard" /> : <Login />} />
+        <Route path="/dashboard" element={isLoggedIn ? <Dashboard /> : <Navigate to="/" />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
